@@ -1,0 +1,180 @@
+/* --- 全局样式 --- */
+:root {
+    --primary-color: #007aff; /* iOS 风格的蓝色 */
+    --background-color: #f9f9f9;
+    --container-background: #ffffff;
+    --text-color: #333;
+    --subtitle-color: #6c757d;
+    --button-text-color: #ffffff;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-color);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    background-color: var(--container-background);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90vw; /* 在手机上占屏幕宽度的90% */
+    max-width: 420px; /* 在电脑上最大宽度为420px */
+    box-sizing: border-box;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: var(--subtitle-color);
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+.section {
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 上传区域 --- */
+#image-input {
+    display: none;
+}
+
+.upload-button {
+    background-color: var(--primary-color);
+    color: var(--button-text-color);
+    padding: 15px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: none;
+}
+
+.upload-button:hover, .upload-button:active {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+}
+
+#file-name {
+    margin-top: 15px;
+    color: var(--subtitle-color);
+    font-style: italic;
+    word-break: break-all;
+    min-height: 20px;
+}
+
+/* --- 听写控制区 --- */
+#progress-text {
+    font-size: 14px;
+    color: var(--subtitle-color);
+    margin-bottom: 15px;
+}
+
+#current-word {
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--text-color);
+    margin: 20px 0;
+    min-height: 60px;
+    letter-spacing: 2px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 两个按钮并排 */
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.control-button {
+    background-color: var(--primary-color);
+    color: var(--button-text-color);
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.control-button:active {
+    transform: scale(0.95);
+}
+
+#repeat-button {
+    background-color: #5ac8fa; /* 另一个iOS风格颜色 */
+}
+
+.restart-button {
+    margin-top: 35px;
+    background: none;
+    border: 1px solid #e0e0e0;
+    color: var(--subtitle-color);
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.restart-button:hover {
+    background-color: #f0f0f0;
+    color: var(--text-color);
+}
+
+/* --- 进度条 --- */
+.progress-bar {
+    width: 100%;
+    background-color: #e9ecef;
+    border-radius: 8px;
+    height: 12px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+#progress-indicator {
+    width: 0%;
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 8px;
+    transition: width 0.5s ease;
+}
+
+/* --- 加载动画 --- */
+#loading-spinner p {
+    color: var(--subtitle-color);
+    font-size: 16px;
+}
+.spinner {
+    border: 6px solid #e9ecef;
+    border-top: 6px solid var(--primary-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 30px auto 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能默写助手</title>
+    <!-- 确保路径是绝对路径 /static/... -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎓 智能默写助手</h1>
+        <p class="subtitle">拍照上传，即可开始听写！</p>
+
+        <!-- 步骤一：上传区域 -->
+        <div id="upload-section" class="section">
+            <input type="file" id="image-input" accept="image/*">
+            <label for="image-input" class="upload-button">选择图片</label>
+            <p id="file-name"></p>
+        </div>
+
+        <!-- 步骤二：听写控制区域 (默认隐藏) -->
+        <div id="dictation-section" class="section hidden">
+            <div class="progress-bar">
+                <div id="progress-indicator"></div>
+            </div>
+            <p id="progress-text">准备开始...</p>
+            <h2 id="current-word"></h2>
+            
+            <div class="controls">
+                <button id="repeat-button" class="control-button">🔁 重复</button>
+                <button id="next-button" class="control-button">下一个 👉</button>
+            </div>
+
+            <button id="restart-button" class="restart-button">重新开始</button>
+        </div>
+        
+        <!-- 加载动画 (默认隐藏) -->
+        <div id="loading-spinner" class="hidden">
+            <div class="spinner"></div>
+            <p>正在努力识别中，请稍候...</p>
+        </div>
+    </div>
+
+    <!-- 确保路径是绝对路径 /static/... -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
